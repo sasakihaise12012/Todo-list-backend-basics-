@@ -60,14 +60,16 @@ app.put('/users/:id', async (req, res) => {
 
 try{
 
-const id = req.params.id;
+const id = req.body.id;
+const password = req.body.pw
 
-console.log(`req.params.id:, id`);
-console.log("req.body:", req.body);
+const salt_rounds = 10; //how hard to crack with relevance to how much computational resource it takes the harder it is to crack
+
+const hashedPassword = await bcrypt.hash(password, salt_rounds);
 
 await db_connection.query(
 	"UPDATE accounts SET name = $1, pw = $2 WHERE id = $3",
-	[req.body.name, req.body.pw, id]
+	[req.body.name, hashedPassword, id]
 	
 );
 
@@ -84,10 +86,13 @@ app.delete('/users/:id', async (req, res) => {
 
 try{
 
-const id = req.params.id;
+const id = req.body.id;
 const table_name= req.body.name;
 
-if(table_name == "accounts"){ //since the dependency *foreign key that does not accept null in the other table* should be deleted first from the other table, then the table needed to be deleted 
+console.log("ID received: ", id );
+
+//if(table_name == "accounts"){ //since the dependency *foreign key that does not accept null in the other table* should be deleted first from the other table, then the table needed to be deleted 
+//the past line is most probably useless but it should be kept just to be cautious.
 await db_connection.query(
 	"DELETE from tasks WHERE fk = $1",
 	[id]
@@ -99,14 +104,15 @@ await db_connection.query(
 	[id]
 	
 );
+ 
 
-}else{ 
-await db_connection.query(
+//the following line should not exist.
+/*await db_connection.query(
 	"DELETE from tasks WHERE id = $1",
 	[id]
 	
-);
-}
+);*/
+
 
 }catch(error){
 

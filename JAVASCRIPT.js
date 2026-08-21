@@ -2,10 +2,21 @@
     async function sendData() {
 	
 
+   const username = document.getElementById("name_create").value;
+   const password = document.getElementById("pw_create").value;
+   const identification = document.getElementById("id_create").value;
+
+   if (username == "" || password == "" || identification == ""){
+
+   console.log("cannot allow an empty input here");
+   return;
+
+   }
+  
     const data = {
-    name: "John",
-    pw: "1234",
-    id: 12
+    name: username,
+    pw: password,
+    id: identification
   };
 
   try {
@@ -30,31 +41,38 @@
 
 async function modifyData(){
 
-const identify=20;
+   const username = document.getElementById("name_modify").value;
+   const password = document.getElementById("pw_modify").value;
+   const identification = document.getElementById("id_modify").value;
 
-const Updated_data = {
+   if (username == "" || password == "" || identification == ""){
 
-name: 'Mr. Harankash',
-pw: '101022', //old is 1234
-id: 20
+   console.log("cannot allow an empty input here");
+   return;
 
-};
+   }
+  
+    const data = {
+    name: username,
+    pw: password,
+    id: identification
+  };
 
 try{
 
-const response = await fetch(`http://localhost:3000/users/${identify}`, {
+const response = await fetch(`http://localhost:3000/users/${identification}`, {
 
 method: "PUT",
 headers: {
 	"Content-Type": "application/json"
 },
-body: JSON.stringify(Updated_data)
+body: JSON.stringify(data)
 
 });
 
-const data = await response.json();
+const result = await response.json();
 
-console.log("Updated:", data);
+console.log("Updated:", result);
 
 }catch(error){
 
@@ -68,22 +86,36 @@ console.log("*In a robotic voice* Error in PUT in FrontEND", error);
 
 async function deleteData(){
 
-identify = 20;
-const body_sent = {
 
-name: 'accounts',
-pw: 'Useless', //old is 1234
-id: 12
 
-};
+   const username = document.getElementById("name_delete").value;
+   const password = document.getElementById("pw_delete").value;
+   const identification = document.getElementById("id_delete").value;
+
+   if (username == "" || password == "" || identification == ""){
+
+   console.log("cannot allow an empty input here");
+   return;
+
+   }
+  
+    const data = {
+    name: username,
+    pw: password,
+    id: identification
+  };
+
+console.log("Javascript code before try, id: ", identification);
 
 try{
-const response = await fetch(`http://localhost:3000/users/${identify}`, {
+const response = await fetch(`http://localhost:3000/users/${identification}`, {
 
 method: "DELETE",
 headers:{ "Content-Type": "application/json"},
-body: JSON.stringify(body_sent)
+body: JSON.stringify(data)
 });
+
+console.log("Javascript code before catch , id: ", identification);
 
 }catch(error){
 
