@@ -1,0 +1,15 @@
+-on github click on code then select download ZIP
+
+-on your SQL shell that comes with postgreSQL create an empty database
+
+-CREATE DATABASE my_database;
+successful creation message: CREATE DATABASE
+
+Then from Windows Command Prompt run:
+
+psql -U postgres -d my_database -f "C:\path\to\backup.sql"
+
+where -U is the username, -d is the database and and in the cotations
+the complete path of the backup database
+
+Then it asks for the postgresql password and executes.
